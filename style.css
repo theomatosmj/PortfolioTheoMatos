@@ -1,0 +1,464 @@
+/* RESET E CONFIGURAÇÕES BÁSICAS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+:root {
+  --spacing: 0px;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: rgb(7, 7, 7);
+  color: #fff;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  opacity: 0.7;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(to top, rgba(7, 7, 7, 0.877) 2%, #650095);
+  height: 10vh;
+  width: 100%;
+  position: fixed;
+  z-index: 5;
+}
+
+
+
+.nav-list {
+  list-style: none;
+  display: flex;
+}
+
+.nav-list li {
+  margin-left: 50px;
+  letter-spacing: 1px;
+}
+
+.mobile-menu {
+  display: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.mobile-menu div {
+  width: 32px;
+  height: 2px;
+  background: #fff;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+/* MAIN E FUNDO */
+main {
+  background-color: rgb(7, 7, 7);
+  min-height: 200vh;
+  padding-top: 3.4rem;
+}
+
+/* SEÇÃO INÍCIO */
+.inicio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8.65rem;
+  z-index: 2;
+}
+
+.logo-central {
+  height: 9rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 1s ease;
+}
+
+.logo-central:hover {
+  transform: scale(1.05);
+}
+
+/* Ajustando bordas fixas no topo da tela */
+.borda1, .borda2 {
+  position: fixed;
+  z-index: 1;
+  object-fit: contain;
+  transition: all 0.5s ease;
+  top: 0; /* Fica no topo da tela */
+  height: 200px; /* Altura fixa */
+  width: 300px; /* Largura fixa */
+  transform: scale(1); /* Garantir que as bordas não aumentem */
+  transform-origin: center; /* Manter o centro da imagem como ponto de origem */
+}
+
+/* Borda 1 */
+.borda1 {
+  left: -3.5rem; /* Fica alinhada à esquerda */
+  transform: scaleX(1); /* Deixa a borda1 normal, sem inversão */
+  margin-top: 1.5rem;
+}
+
+/* Borda 2 - Invertida horizontalmente */
+.borda2 {
+  right: -3.5rem; /* Fica alinhada à direita */
+  transform: scaleX(-1); /* Inverte a imagem horizontalmente */
+  margin-top: 1.5rem;
+}
+
+/* Carrossel */
+.slider {
+  width: 100%;
+  height: var(--height);
+  overflow: hidden;
+  margin-top: 6rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 30% 90%,
+    transparent
+  );
+}
+
+.slider .list {
+  display: flex;
+  width: 100%;
+  min-width: calc(var(--width) * var(--quantity));
+  position: relative;
+}
+
+.slider .list .item {
+  width: var(--width);
+  height: var(--height);
+  position: absolute;
+  left: 100%;
+  animation: autoRun 14s linear infinite;
+  animation-delay: calc((14s / var(--quantity)) * (var(--position) - 1) - 14s) !important;
+  transition: transform 0.3s ease;
+  transform: translateX(0); /* valor padrão */
+}
+
+.slider .list .item img {
+  width: 155%; /* aumentou o tamanho da imagem (era 100%) */
+  height: auto;
+  object-fit: cover;
+}
+
+/* Efeito de aumento ao passar o mouse */
+.slider .list .item:hover {
+  filter: none;
+  transform: scale(1.3); /* aumento da imagem */
+  z-index: 10; /* Para que a imagem fique acima das outras enquanto cresce */
+}
+
+/* Remove pausa e grayscale ao passar o mouse no container */
+.slider:hover .item {
+  animation-play-state: running !important;
+  filter: none;
+  transition: transform 0.7s ease;
+}
+
+@keyframes autoRun {
+  from {
+    left: calc(100% + var(--spacing));
+  }
+  to {
+    left: calc(var(--width) * -1 - var(--spacing));
+  }
+}
+
+/* SEÇÃO SOBRE */
+.sobre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5rem 2rem;
+  text-align: center;
+  margin-top: 5.5rem;
+}
+
+.sobre h2 {
+  font-weight: lighter;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.foto-theo {
+  width: 90%;
+  max-width: 300px;
+  height: auto;
+  margin-bottom: 2rem;
+  margin-top: 2.5vh;
+  transition: transform 0.6s ease-in-out;
+}
+
+.foto-theo:hover {
+  transform: scale(1.05);
+}
+
+.sobre p {
+  font-size: clamp(0.7rem, 1.1rem + 0.3vw, 1.1rem);
+  line-height: 2.05rem;
+  max-width: 800px;
+  width: 100%;
+  text-align: justify;
+  margin-top: 4vh;
+  padding: 0 1rem;
+}
+
+.projetos h2 {
+  font-weight: lighter;
+  font-size: 2.5rem;
+  padding-bottom: 3rem;
+  text-align: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.projetos {
+  display: flex;
+  justify-content: center;
+  padding: 5rem 1rem;
+  margin-top: -5rem;
+  flex-wrap: wrap;
+}
+
+.projetos ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+  max-width: 38.9rem;
+  margin: 0 auto;
+}
+
+.projetos li {
+  background-color: #fff;
+  border-radius: 1.4rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 1.5rem;
+  width: 38rem;
+}
+
+.projetos li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.projetos a {
+  text-decoration: none;
+  color: #111;
+  font-weight: lighter;
+  font-size: 1.8rem;
+}
+
+.projetos a:hover {
+  opacity: 0.88;
+}
+
+.contato h2{
+  font-size: 2rem;
+  font-weight: lighter;
+  text-align: center;
+}
+
+.contato p{
+  text-align: center;
+  font-size: 3vh;
+  padding-top: 1.5rem;
+}
+
+
+  .contato{
+    margin-top: 10rem;
+    height: 20rem;
+  }
+
+
+.wrapper {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  margin-top: 2rem;
+}
+
+.icon {
+  position: relative;
+  background: #fff;
+  border-radius: 50%;
+  padding: 15px;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-decoration: none;
+  color: #333;
+}
+
+.icon:hover {
+  transform: translateY(-5px);
+}
+
+.icon.linkedin { color: #0e76a8; }
+.icon.instagram { color: #e1306c; }
+.icon.github { color: #333; }
+
+
+
+/* RESPONSIVIDADE */
+@media (max-width: 999px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .nav-list {
+    position: absolute;
+    top: 10vh;
+    right: 0;
+    width: 50vw;
+    height: 90vh;
+    background: #23232e;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .nav-list.active {
+    transform: translateX(0);
+  }
+
+  .nav-list li {
+    margin-left: 0;
+  }
+
+  .mobile-menu {
+    display: block;
+    z-index: 10;
+  }
+
+  .mobile-menu.active .line1 {
+    transform: rotate(-45deg) translate(-8px, 8px);
+  }
+
+  .mobile-menu.active .line2 {
+    opacity: 0;
+  }
+
+  .mobile-menu.active .line3 {
+    transform: rotate(45deg) translate(-5px, -7px);
+  }
+
+  .logo-central {
+    max-height: 8rem;
+    width: 100%;
+  }
+
+  .borda1, .borda2 {
+    width: 35vw;
+    height: auto;
+  }
+
+  .borda1 {
+    top: calc(-2rem + 5vh);
+  }
+
+  .borda2 {
+    top: calc(30vh + 5vh);
+    padding-top: 5rem;
+  }
+
+  .projetos li {
+    width: 85vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-central {
+    height: 5rem;
+    width: auto;
+  }
+
+  .borda1, .borda2 {
+    width: 45vw;
+  }
+
+  .borda1 {
+    top: calc(-2rem + 8vh);
+  }
+
+  .borda2 {
+    top: calc(30vh + 8vh);
+  }
+}
+
+@media (max-width: 999px) {
+  .borda1, .borda2 {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .slider {
+    --spacing: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider {
+    --spacing: 220px;
+  }
+}
+
+@media (max-width: 360px) {
+  .slider {
+    --spacing: 220px;
+  }
+}
