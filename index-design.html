@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Projetos | Front-End</title>
+    <link rel="stylesheet" href="style-design.css">
+    <link rel="shortcut icon" href="icons/icone-site.ico"> 
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+          <a class="logo-theo" href="#"></a>
+    
+          <button class="mobile-menu" aria-label="Abrir menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+          </button>
+    
+          <ul class="nav-list">
+            <li><a href="index.html">início</a></li>
+            <li><a href="index.html#sobre">sobre mim</a></li>
+            <li><a href="index.html#projetos">projetos</a></li>
+            <li><a href="index.html#contatos">contato</a></li>
+          </ul>
+        </nav>
+      </header>
+
+   <section class="vitrine-design">
+      <div class="carrossel">
+        <div class="group">
+          <div class="card" data-titulo="Projeto 01" data-descricao="Identidade visual para marca de café.">
+            <img src="icons/icons-design/flyer-rt.png" alt="Projeto 01">
+          </div>
+          <div class="card" data-titulo="Projeto 02" data-descricao="Social media e campanha de lançamento.">
+            <img src="img/projeto2.jpg" alt="Projeto 02">
+          </div>
+          <div class="card" data-titulo="Projeto 03" data-descricao="Embalagem e direção de arte.">
+            <img src="img/projeto3.jpg" alt="Projeto 03">
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="group">
+          <div class="card" data-titulo="Projeto 01" data-descricao="Identidade visual para marca de café.">
+            <img src="img/projeto1.jpg" alt="Projeto 01">
+          </div>
+          <div class="card" data-titulo="Projeto 02" data-descricao="Social media e campanha de lançamento.">
+            <img src="img/projeto2.jpg" alt="Projeto 02">
+          </div>
+          <div class="card" data-titulo="Projeto 03" data-descricao="Embalagem e direção de arte.">
+            <img src="img/projeto3.jpg" alt="Projeto 03">
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-projeto">
+        <h2 id="projeto-titulo">Passe o mouse em um projeto</h2>
+        <p id="projeto-descricao">Veja os detalhes da peça de design aqui ao lado.</p>
+      </aside>
+    </section>
+
+   <script>
+  const carrossel = document.querySelector('.carrossel');
+  const cards = document.querySelectorAll('.card');
+  const tituloEl = document.getElementById('projeto-titulo');
+  const descricaoEl = document.getElementById('projeto-descricao');
+
+  let projetoAtual = '';
+  let timerFade;
+
+  function atualizarTexto(novoTitulo, novaDescricao) {
+    if (novoTitulo === projetoAtual) return;
+    projetoAtual = novoTitulo;
+
+    clearTimeout(timerFade);
+    tituloEl.classList.add('escondido');
+    descricaoEl.classList.add('escondido');
+
+    timerFade = setTimeout(() => {
+      tituloEl.textContent = novoTitulo;
+      descricaoEl.textContent = novaDescricao;
+      tituloEl.classList.remove('escondido');
+      descricaoEl.classList.remove('escondido');
+    }, 200);
+  }
+
+ const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          const card = entrada.target;
+          atualizarTexto(card.dataset.titulo, card.dataset.descricao);
+        }
+      });
+    },
+    {
+      root: carrossel,
+      rootMargin: '-45% 0px -45% 0px',
+      threshold: 0
+    }
+  );
+
+  cards.forEach((card) => observador.observe(card));
+</script>
+</body>
+</html>
